@@ -12,9 +12,9 @@ import streamlit as st
 # CONFIGURATION
 # ============================================================
 
-API_BASE = os.getenv(
-    "ATLAS_API_URL",
-    "http://127.0.0.1:8000"
+API_BASE = (
+    os.getenv("ATLAS_API_URL")
+    or st.secrets.get("ATLAS_API_URL", "http://127.0.0.1:8000")
 ).rstrip("/")
 
 REQUEST_TIMEOUT = 60
